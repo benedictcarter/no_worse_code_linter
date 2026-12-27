@@ -42,6 +42,13 @@ class Copies(unittest.TestCase):
         names = "".join(f"from package.part{i} import name{i}, other{i}\n" for i in range(20))
         self.assertEqual(found({"a.py": names, "b.py": names}), [])
 
+    def test_beginnings_of_files_are_no_copies(self):
+        def begin(name):
+            constants = [f"constexpr Rgb k{name}{i} = hex({i});\n" for i in range(20)]
+            return '#include "a/b.h"\n#include "a/c.h"\n\nnamespace a::b {\nnamespace {\n\n' + "".join(constants)
+
+        self.assertEqual(found({"a.cpp": begin("Left"), "b.cpp": begin("Right")}), [])
+
     def test_order_and_strangers_make_no_difference(self):
         dice = random.Random(1)
         shared = [function(dice, f"shared{i}") for i in range(6)]

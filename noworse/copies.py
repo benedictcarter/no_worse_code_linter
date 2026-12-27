@@ -3,8 +3,8 @@
 Names and numbers may differ: what counts is the shape of the code. Only where there is little but numbers and texts do
 these have to be the same, or every table would be a copy of every other. A copy is a run of tokens that cannot grow at
 either end in all its places. It counts once its places together hold twice the smallest size, so two copies have to be
-at least that long each, while a shorter piece counts if there are more of it. Lists of imports look alike everywhere,
-so they are left out.
+at least that long each, while a shorter piece counts if there are more of it. The first lines of a file look alike
+everywhere: imports, the namespace, a few constants. They are left out.
 """
 
 from collections import defaultdict
@@ -12,7 +12,8 @@ from collections import defaultdict
 from noworse.finding import Finding
 
 WINDOW = 32  # Tokens that have to be alike before two places are looked at any closer.
-IMPORTS = ("import ", "from ", "#include", "using ", "use ", "require", "package ", "export *", "export {", "}")
+OPENINGS = ("import ", "from ", "#include", "using ", "use ", "require", "package ", "export *", "export {", "}",
+            "namespace", "constexpr ", "//")
 
 
 def find(sources, limits):
@@ -21,7 +22,7 @@ def find(sources, limits):
     shapes = {path: source.analysis.shapes for path, source in by_path.items()}
     shared = defaultdict(lambda: defaultdict(list))
     for block in blocks(shapes, limits["copy_tokens"]):
-        if all(_only_imports(by_path[path], first, last) for path, first, last in block):
+        if all(_only_opens(by_path[path], first, last) for path, first, last in block):
             continue
         holders = tuple(sorted({path for path, _, _ in block}))
         for path, first, last in block:
@@ -37,9 +38,9 @@ def _finding(holders, places):
     return Finding("copy", holders, "", size, where[0].rsplit("-", 1)[0], says)
 
 
-def _only_imports(source, first, last):
+def _only_opens(source, first, last):
     lines = [line.strip() for line in source.lines[first - 1:last] if line.strip()]
-    return all(line.startswith(IMPORTS) for line in lines)
+    return all(line.startswith(OPENINGS) for line in lines)
 
 
 def _merged(spans):
