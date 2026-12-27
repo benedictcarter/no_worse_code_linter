@@ -23,7 +23,7 @@ It works in any git repository, needs no settings to start with, and has one dep
 You need Python 3.11 or newer, and git.
 
 ```
-pip install git+https://github.com/benedictcarter/noworse
+pip install git+https://github.com/benedictcarter/no_worse_code_linter
 ```
 
 | Command | Tells you |
@@ -119,3 +119,7 @@ A name it does not know is an error, so a typo never just does nothing. Every `a
 python -m unittest
 python -m noworse --scan
 ```
+
+## Licence
+
+[MIT](LICENSE)
