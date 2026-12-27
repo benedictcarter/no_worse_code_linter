@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "noworse"
+description = "A linter that only complains about what a change made worse"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["lizard>=1.26.1,<2"]
+dynamic = ["version"]
+
+[project.scripts]
+noworse = "noworse.cli:main"
+
+[tool.setuptools]
+packages = ["noworse"]
+
+[tool.setuptools.dynamic]
+version = { attr = "noworse.__version__" }

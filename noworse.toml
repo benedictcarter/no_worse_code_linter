@@ -1,0 +1,17 @@
+# noworse keeps to stricter limits than it asks of others.
+
+[limits]
+function_lines = 25
+decisions = 10
+inputs = 5
+line_steps = 8
+
+[[accept]]
+rule = "wide_line"
+at = "tests/test_nesting.py"
+why = "each case is one row of a table, and code and answer belong side by side"
+
+[[accept]]
+rule = "wide_line"
+at = "tests/test_modules.py"
+why = "each case is one row of a table, and code and answer belong side by side"
